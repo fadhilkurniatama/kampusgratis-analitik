@@ -1,0 +1,116 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'session_comment.freezed.dart';
+part 'session_comment.g.dart';
+
+@freezed
+class SessionComment with _$SessionComment {
+  const factory SessionComment({
+    @JsonKey(name: 'code') int? code,
+    @JsonKey(name: 'status') String? status,
+    @JsonKey(name: 'message') String? message,
+    @JsonKey(name: 'data') Data? data,
+  }) = _SessionComment;
+
+  factory SessionComment.fromJson(Map<String, Object?> json) =>
+      _$SessionCommentFromJson(json);
+}
+
+@freezed
+class Data with _$Data {
+  const factory Data({
+    @JsonKey(name: 'detail') Detail? detail,
+    @JsonKey(name: 'discussion') Discussion? discussion,
+    @JsonKey(name: 'comment') Comment? comment,
+  }) = _Data;
+
+  factory Data.fromJson(Map<String, Object?> json) => _$DataFromJson(json);
+}
+
+@freezed
+class Detail with _$Detail {
+  const factory Detail({
+    @JsonKey(name: 'subject_id') String? subjectId,
+    @JsonKey(name: 'subject_name') String? subjectName,
+    @JsonKey(name: 'session_id') String? sessionId,
+    @JsonKey(name: 'session_title') String? sessionTitle,
+    @JsonKey(name: 'session_no') int? sessionNo,
+    @JsonKey(name: 'session_type') String? sessionType,
+  }) = _Detail;
+
+  factory Detail.fromJson(Map<String, Object?> json) => _$DetailFromJson(json);
+}
+
+@freezed
+class Discussion with _$Discussion {
+  const factory Discussion({
+    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'content') String? content,
+    @JsonKey(name: 'author') Author? author,
+    @JsonKey(name: 'is_global') bool? isGlobal,
+    @JsonKey(name: 'is_liked') bool? isLiked,
+    @JsonKey(name: 'is_author') bool? isAuthor,
+    @JsonKey(name: 'likes') int? likes,
+    @JsonKey(name: 'comments') int? comments,
+    @JsonKey(name: 'images') List<Images>? images,
+    @JsonKey(name: 'time_elapsed') String? timeElapsed,
+    @JsonKey(name: 'created_at') String? createdAt,
+    @JsonKey(name: 'updated_at') String? updatedAt,
+  }) = _Discussion;
+
+  factory Discussion.fromJson(Map<String, Object?> json) =>
+      _$DiscussionFromJson(json);
+}
+
+@freezed
+class Author with _$Author {
+  const factory Author({
+    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'avatar') String? avatar,
+    @JsonKey(name: 'full_name') String? fullName,
+    @JsonKey(name: 'major') String? major,
+    @JsonKey(name: 'role') String? role,
+  }) = _Author;
+
+  factory Author.fromJson(Map<String, Object?> json) => _$AuthorFromJson(json);
+}
+
+@freezed
+class Images with _$Images {
+  const factory Images({
+    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'url') String? url,
+  }) = _Images;
+
+  factory Images.fromJson(Map<String, Object?> json) => _$ImagesFromJson(json);
+}
+
+@freezed
+class Comment with _$Comment {
+  const factory Comment({
+    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'discussion_id') String? discussionId,
+    @JsonKey(name: 'content') String? content,
+    @JsonKey(name: 'author') Author? author,
+    @JsonKey(name: 'is_liked') bool? isLiked,
+    @JsonKey(name: 'is_author') bool? isAuthor,
+    @JsonKey(name: 'likes') int? likes,
+    @JsonKey(name: 'replies') int? replies,
+    @JsonKey(name: 'image') Image? image,
+    @JsonKey(name: 'time_elapsed') String? timeElapsed,
+    @JsonKey(name: 'created_at') String? createdAt,
+  }) = _Comment;
+
+  factory Comment.fromJson(Map<String, Object?> json) =>
+      _$CommentFromJson(json);
+}
+
+@freezed
+class Image with _$Image {
+  const factory Image({
+    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'url') String? url,
+  }) = _Image;
+
+  factory Image.fromJson(Map<String, Object?> json) => _$ImageFromJson(json);
+}

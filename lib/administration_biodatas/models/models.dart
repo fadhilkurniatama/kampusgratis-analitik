@@ -1,0 +1,14 @@
+export 'address.dart';
+export 'birth_date.dart';
+export 'birth_place.dart';
+export 'district.dart';
+export 'gender.dart';
+export 'last_education.dart';
+export 'name.dart';
+export 'nin.dart';
+export 'phone.dart';
+export 'province.dart';
+export 'regency.dart';
+export 'semester.dart';
+export 'village.dart';
+export 'zip_code.dart';

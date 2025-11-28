@@ -1,0 +1,8 @@
+part of 'home_bloc.dart';
+
+@freezed
+class HomeEvent with _$HomeEvent {
+  const factory HomeEvent.fetched({required bool forceRefresh}) = HomeFetched;
+  const factory HomeEvent.articlesUpdated(List<String> ids) =
+      HomeArticlesUpdated;
+}
